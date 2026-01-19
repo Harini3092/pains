@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healing Quotes</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Core Theme Variables (Matching Index.html) --- */
+        :root {
+            --primary-color: #8DA399; /* Sage Green */
+            --secondary-color: #F5F1E8; /* Warm Sand */
+            --accent-color: #D4A5A5; /* Dusty Rose */
+            --text-dark: #4A4A4A;
+            --text-light: #7A7A7A;
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            --glass-border: rgba(255, 255, 255, 0.9);
+            --card-shadow: 0 20px 40px rgba(141, 163, 153, 0.15);
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden; 
+            display: flex;
+            flex-direction: column;
+            color: var(--text-dark);
+            
+            /* --- Solid Color Background matching Index.html --- */
+            background-color: var(--secondary-color);
+        }
+
+        /* --- Navigation --- */
+        .navbar {
+            background-color: rgba(245, 241, 232, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        .navbar-brand { 
+            font-weight: 700; 
+            color: var(--primary-color) !important; 
+        }
+        .nav-link {
+            color: var(--text-dark) !important;
+        }
+        .nav-link.active {
+            color: var(--primary-color) !important;
+            font-weight: 600;
+        }
+
+        /* --- Main Card Stage --- */
+        .card-stage {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+            padding: 20px;
+        }
+
+        /* --- Glassmorphism Card (Sage/Sand Theme) --- */
+        .active-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px); 
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            box-shadow: var(--card-shadow);
+            padding: 3rem 2rem;
+            max-width: 600px;
+            width: 100%;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            transition: transform 0.1s ease-out; 
+            text-align: center;
+            user-select: none;
+        }
+
+        /* --- Content Depth --- */
+        .card-content {
+            transform: translateZ(30px);
+        }
+
+        .quote-icon {
+            font-size: 3.5rem;
+            color: var(--primary-color); /* Sage Green Icon */
+            margin-bottom: 1.5rem;
+            display: block;
+            transform: translateZ(50px);
+        }
+
+        .quote-text {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            transform: translateZ(40px);
+        }
+
+        .tap-hint {
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transform: translateZ(35px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: rgba(141, 163, 153, 0.1); /* Light Sage hint background */
+            border-radius: 50px;
+            border: 1px solid rgba(141, 163, 153, 0.3);
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            transition: all 0.3s;
+        }
+
+        .active-card:hover .tap-hint {
+            background: rgba(141, 163, 153, 0.2);
+            color: var(--primary-color);
+        }
+
+        /* --- Dreamy Blur Animation --- */
+        @keyframes blurIn {
+            0% { opacity: 0; filter: blur(15px); transform: scale(0.9); }
+            100% { opacity: 1; filter: blur(0px); transform: scale(1); }
+        }
+
+        @keyframes blurOut {
+            0% { opacity: 1; filter: blur(0px); transform: scale(1); }
+            100% { opacity: 0; filter: blur(15px); transform: scale(0.95); }
+        }
+
+        .animate-enter {
+            animation: blurIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .animate-exit {
+            animation: blurOut 0.6s ease-in forwards;
+            pointer-events: none; 
+        }
+
+        /* Progress Bar (Sage Green) */
+        .progress-container {
+            width: 200px;
+            height: 6px;
+            background: rgba(0,0,0,0.05);
+            border-radius: 10px;
+            margin: 0 auto 2rem auto;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .progress-bar-inner {
+            height: 100%;
+            background: var(--primary-color);
+            width: 0%;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 8px rgba(141, 163, 153, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg px-4">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-flower1 me-2"></i>Quiet Space</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="quotes.html">Quotes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="songs.html">Songs</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+     <header class="text-center py-5">
+        <div class="container">
+            <h1 class="display-5 fw-bold tamil-text">உன்னை ஆறுதலாக்கும் QUOTES</h1>
+            <p class="lead text-muted">50 quotes to soothe your soul and lift your spirits.</p>
+        </div>
+    </header>
+
+    <!-- Main Card Stage -->
+    <div class="card-stage" id="cardStage">
+        <!-- Card injected via JS -->
+    </div>
+    <br>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar-inner" id="progressBar"></div>
+    </div>
+
+    <!-- JS Logic -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // --- 1. Data: 50 Quotes ---
+        const quotes = [
+            "The only way out is through.",
+            "You don’t have to control your thoughts. You just have to stop letting them control you.",
+            "Be yourself; everyone else is already taken.",
+            "This too shall pass.",
+            "One small crack does not mean that you are broken, it means that you were put to the test and you didn’t fall apart.",
+            "Healing is not linear.",
+            "You are allowed to be both a masterpiece and a work in progress simultaneously.",
+            "Breathe. It’s just a bad day, not a bad life.",
+            "The sun will rise and we will try again.",
+            "Your present circumstances don’t determine where you can go; they merely determine where you start.",
+            "Rock bottom became the solid foundation on which I rebuilt my life.",
+            "Sometimes you need to take a break from everyone and focus on yourself.",
+            "It is during our darkest moments that we must focus to see the light.",
+            "You are enough just as you are.",
+            "Don’t look back, you’re not going that way.",
+            "Every day may not be good, but there is something good in every day.",
+            "You have been criticizing yourself for years, and it hasn’t worked. Try approving of yourself and see what happens.",
+            "Peace comes from within. Do not seek it without.",
+            "Life isn’t about waiting for the storm to pass, it’s about learning to dance in the rain.",
+            "The greatest glory in living lies not in never falling, but in rising every time we fall.",
+            "Believe you can and you're halfway there.",
+            "What lies behind us and what lies before us are tiny matters compared to what lies within us.",
+            "Keep your face always toward the sunshine—and shadows will fall behind you.",
+            "It always seems impossible until it's done.",
+            "Start where you are. Use what you have. Do what you can.",
+            "Everything you’ve ever wanted is on the other side of fear.",
+            "Act as if what you do makes a difference. It does.",
+            "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+            "You are never too old to set another goal or to dream a new dream.",
+            "When you feel like quitting, think about why you started.",
+            "Life is 10% what happens to us and 90% how we react to it.",
+            "Do what you can, with what you have, where you are.",
+            "Keep your face always toward the sunshine.",
+            "Happiness is not by chance, but by choice.",
+            "In the middle of every difficulty lies opportunity.",
+            "You must do the thing you think you cannot do.",
+            "Turn your wounds into wisdom.",
+            "A person who never made a mistake never tried anything new.",
+            "It does not matter how slowly you go as long as you do not stop.",
+            "The best way to predict the future is to create it.",
+            "You are never too old to set another goal.",
+            "Limit your 'always' and your 'nevers'.",
+            "Strive for progress, not perfection.",
+            "Don’t be pushed around by the fears in your mind. Be led by the dreams in your heart.",
+            "If you want to lift yourself up, lift up someone else.",
+            "Kindness is a language which the deaf can hear and the blind can see.",
+            "Love yourself first and everything else falls into line.",
+            "Don’t watch the clock; do what it does. Keep going.",
+            "Life is either a daring adventure or nothing at all.",
+            "You define your own life. Don't let other people write your script."
+        ];
+
+        let currentIndex = 0;
+        const stage = document.getElementById('cardStage');
+        const progressBar = document.getElementById('progressBar');
+        let isAnimating = false;
+
+        // --- 2. Function to Create Card ---
+        function createCard() {
+            const card = document.createElement('div');
+            card.className = 'active-card animate-enter';
+            
+            card.innerHTML = `
+                <div class="card-content">
+                    <i class="bi bi-quote quote-icon"></i>
+                    <p class="quote-text">"${quotes[currentIndex]}"</p>
+                    <div class="tap-hint">
+                        <i class="bi bi-flower1"></i> Tap for next
+                    </div>
+                </div>
+            `;
+
+            // Attach Parallax Tilt Logic
+            card.addEventListener('mousemove', (e) => {
+                if(isAnimating) return; 
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const xCenter = rect.width / 2;
+                const yCenter = rect.height / 2;
+                
+                // Max rotation 4 degrees
+                const rotateX = ((y - yCenter) / yCenter) * -4;
+                const rotateY = ((x - xCenter) / xCenter) * 4;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                if(!isAnimating) {
+                    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+                }
+            });
+
+            // Click to go next
+            card.addEventListener('click', goToNext);
+
+            return card;
+        }
+
+        // --- 3. Function to Render ---
+        function render() {
+            stage.innerHTML = ''; 
+            const newCard = createCard();
+            stage.appendChild(newCard);
+            updateProgressBar();
+        }
+
+        // --- 4. Function to Go Next ---
+        function goToNext() {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            const currentCard = stage.querySelector('.active-card');
+            
+            // Trigger exit animation
+            currentCard.classList.remove('animate-enter');
+            currentCard.classList.add('animate-exit');
+
+            // Wait for exit to finish (600ms)
+            setTimeout(() => {
+                currentIndex = (currentIndex + 1) % quotes.length;
+                render();
+                isAnimating = false;
+            }, 600);
+        }
+
+        // --- 5. Progress Bar Logic ---
+        function updateProgressBar() {
+            const percentage = ((currentIndex + 1) / quotes.length) * 100;
+            progressBar.style.width = percentage + '%';
+        }
+
+        // Initialize
+        render();
+
+    </script>
+</body>
+</html>

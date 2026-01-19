@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiet Space | You Are Not Alone</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts: Quicksand -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Color Palette - Calming & Soft */
+            --primary-color: #8DA399; /* Sage Green */
+            --secondary-color: #F5F1E8; /* Warm Sand/Cream */
+            --accent-color: #D4A5A5; /* Dusty Rose */
+            --text-dark: #4A4A4A;
+            --text-light: #7A7A7A;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+            /* Allow scrolling for index, but full height for chat */
+            min-height: 100vh;
+        }
+
+        /* --- View Switcher Logic --- */
+        .view-section {
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .view-section.active {
+            display: block; /* Show active section */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Shared Navbar --- */
+        .navbar {
+            background-color: rgba(245, 241, 232, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        .navbar-brand { font-weight: 700; color: var(--primary-color) !important; font-size: 1.5rem; }
+        .nav-link { color: var(--text-dark) !important; font-weight: 600; cursor: pointer; }
+        .nav-link.active { color: var(--primary-color) !important; }
+
+        /* --- INDEX STYLES --- */
+        
+        /* Parallax Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Parallax Background */
+            background-image: linear-gradient(rgba(245, 241, 232, 0.8), rgba(245, 241, 232, 0.8)), url('https://picsum.photos/seed/calmforest/1920/1080');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero-img {
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 100%;
+            height: auto;
+            margin-top: 2rem;
+            transition: transform 0.3s ease;
+        }
+        .hero-img:hover { transform: scale(1.02); }
+
+        .btn-custom {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 600;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(141, 163, 153, 0.4);
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-custom:hover {
+            background-color: #758b82;
+            transform: translateY(-2px);
+            color: white;
+            box-shadow: 0 6px 20px rgba(141, 163, 153, 0.6);
+            text-decoration: none;
+        }
+
+        .btn-outline-custom {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            border-radius: 50px;
+            padding: 10px 30px;
+            font-weight: 600;
+            background: transparent;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-outline-custom:hover {
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+        }
+
+        .card-custom {
+            border: none;
+            border-radius: 20px;
+            background: var(--white);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            padding: 2rem;
+            height: 100%;
+            transition: transform 0.3s ease;
+        }
+        .card-custom:hover { transform: translateY(-5px); }
+        .icon-box { font-size: 2.5rem; color: var(--accent-color); margin-bottom: 1rem; }
+
+        .feature-nav {
+            background: linear-gradient(135deg, #fff 0%, #f9f9f9 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+        .feature-nav:hover { box-shadow: 0 10px 30px rgba(141, 163, 153, 0.15); border-color: var(--primary-color); }
+        .feature-icon {
+            width: 70px; height: 70px; background: var(--secondary-color); color: var(--primary-color);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; margin: 0 auto 1.5rem auto;
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- CHAT STYLES --- */
+        
+        .chat-body {
+            height: 100vh; /* Full screen for chat mode */
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: var(--secondary-color);
+        }
+
+        .chat-blobs {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: -1;
+            opacity: 0.4;
+        }
+        .blob-1 { top: 10%; left: -10%; width: 300px; height: 300px; background: #e0c3fc; }
+        .blob-2 { bottom: -10%; right: -10%; width: 400px; height: 400px; background: #d4e2d4; }
+
+        .contact-card {
+            background: var(--white);
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            height: 80vh;
+        }
+
+        .contact-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .chat-window {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            background-color: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 75%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            font-size: 0.95rem;
+            position: relative;
+            line-height: 1.4;
+        }
+        .message.received {
+            background: var(--white);
+            color: var(--text-dark);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .message.sent {
+            background: var(--primary-color);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 2px 5px rgba(141, 163, 153, 0.3);
+        }
+
+        .input-area {
+            padding: 1rem;
+            background: var(--white);
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+        .chat-input {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            padding: 10px 20px;
+            outline: none;
+            font-family: 'Quicksand', sans-serif;
+        }
+        .chat-input:focus { border-color: var(--primary-color); }
+
+        .btn-send {
+            width: 45px; height: 45px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+        .btn-send:hover { transform: scale(1.1); }
+
+        .action-buttons { display: flex; gap: 15px; margin-top: 1rem; justify-content: center; }
+
+        .btn-call {
+            background: #28a745;
+            color: white;
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        .btn-call:hover { background: #218838; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3); }
+        
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        .btn-whatsapp:hover { background: #20bd5a; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3); }
+
+        /* Footer */
+        footer {
+            background-color: #4A4A4A;
+            color: #fff;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        footer p { color: #ccc; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="switchView('home')"><i class="bi bi-flower1 me-2"></i>Quiet Space</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <!-- onclick events for SPA switching -->
+                    <li class="nav-item"><a class="nav-link" id="nav-home" onclick="switchView('home')">Home</a></li>
+                    
+                    <li class="nav-item"><a class="nav-link" href="quotes.html">Quotes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="songs.html">Songs</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-chat" onclick="switchView('chat')">Support</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ======================= VIEW 1: HOME (LANDING PAGE) ======================= -->
+    <div id="view-home" class="view-section active">
+        
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 reveal active">
+                        <h1 class="display-4 mb-3">It's okay to not be okay right now.</h1>
+                        <p class="lead mb-4">Loneliness is a heavy feeling, but please know that you are seen, you are valued, and this moment is temporary. This is a safe space for you.</p>
+                        <div class="d-flex gap-3 justify-content-center justify-content-lg-start">
+                            <a href="breathe.html" class="btn btn-custom btn-lg">Take a Moment to Breathe</a>
+                            <a href="songs.html" class="btn btn-outline-custom">Listen to Songs</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 mt-5 mt-lg-0 reveal">
+                        <img src="https://picsum.photos/seed/calmwater/600/400" alt="Calm nature scenery" class="hero-img img-fluid">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Validation Cards Section -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row text-center mb-5 reveal">
+                    <h2 class="fw-bold">What You Are Feeling Is Valid</h2>
+                    <p class="mx-auto" style="max-width: 600px;">Sometimes we just need to hear that our emotions make sense.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4 reveal">
+                        <div class="card-custom text-center">
+                            <div class="icon-box"><i class="bi bi-cloud-rain"></i></div>
+                            <h4>It's Not Your Fault</h4>
+                            <p>Loneliness is a universal human experience, not a reflection of your worth. Everyone feels this way at some point.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 reveal">
+                        <div class="card-custom text-center">
+                            <div class="icon-box"><i class="bi bi-heart-pulse"></i></div>
+                            <h4>Feelings Are Temporary</h4>
+                            <p>Just like weather, our internal storms pass. This pain feels permanent now, but it will change.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 reveal">
+                        <div class="card-custom text-center">
+                            <div class="icon-box"><i class="bi bi-telephone-fill"></i></div>
+                            <h4>Be Gentle With Yourself</h4>
+                            <p>You don't have to "fix" anything today. Just getting through the day is enough.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Navigation -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-md-6 reveal">
+                        <a href="quotes.html" class="text-decoration-none text-dark">
+                            <div class="feature-nav h-100">
+                                <div class="feature-icon">
+                                    <i class="bi bi-quote"></i>
+                                </div>
+                                <h3>50 Healing Quotes</h3>
+                                <p class="text-muted mb-4">Tap through comforting words to remind yourself that you are enough.</p>
+                                <span class="text-success fw-bold">Explore Quotes <i class="bi bi-arrow-right"></i></span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6 reveal">
+                        <a href="songs.html" class="text-decoration-none text-dark">
+                            <div class="feature-nav h-100">
+                                <div class="feature-icon">
+                                    <i class="bi bi-music-note-beamed"></i>
+                                </div>
+                                <h3>50 Uplifting Songs</h3>
+                                <p class="text-muted mb-4">A collection of Tamil melodies and English tracks to soothe your soul.</p>
+                                <span class="text-success fw-bold">Listen Now <i class="bi bi-arrow-right"></i></span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Small Steps Section -->
+        <section class="py-5 bg-white">
+            <div class="container">
+                <h2 class="text-center mb-5 reveal">Tiny Steps for Right Now</h2>
+                <div class="row align-items-center reveal">
+                    <div class="col-md-6 order-md-2">
+                        <img src="https://picsum.photos/seed/cozybook/500/400" class="img-fluid rounded-4 shadow" alt="Cozy environment">
+                    </div>
+                    <div class="col-md-6 order-md-1 mt-4 mt-md-0">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item border-0 ps-0 mb-3 d-flex align-items-center">
+                                <i class="bi bi-cup-hot me-3 text-success fs-4"></i>
+                                <div>
+                                    <h5 class="mb-0">Drink a glass of water</h5>
+                                    <small>Hydration helps reset your nervous system.</small>
+                                </div>
+                            </li>
+                            <li class="list-group-item border-0 ps-0 mb-3 d-flex align-items-center">
+                                <i class="bi bi-music-note-beamed me-3 text-primary fs-4"></i>
+                                <div>
+                                    <h5 class="mb-0">Listen to a song you love</h5>
+                                    <small>Let the sound be a companion for a few minutes.</small>
+                                </div>
+                            </li>
+                            <li class="list-group-item border-0 ps-0 mb-3 d-flex align-items-center">
+                                <i class="bi bi-door-open me-3 text-warning fs-4"></i>
+                                <div>
+                                    <h5 class="mb-0">Step outside for 2 minutes</h5>
+                                    <small>Fresh air and sunlight can shift your perspective.</small>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="py-5 text-center" style="background-color: var(--secondary-color);">
+            <div class="container reveal">
+                <div class="card border-0 shadow-sm p-5 mx-auto" style="max-width: 700px; border-radius: 20px; background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(5px);">
+                    <div class="mb-3" style="color: var(--accent-color);">
+                        <i class="bi bi-heart-half fs-1"></i>
+                    </div>
+                    <h3 class="mb-3 fw-bold" style="color: var(--text-dark);">You are not alone.</h3>
+                    <p class="mb-4 text-muted">Even in the quietest moments, support is available. If the loneliness feels too heavy, please reach out to a professional.</p>
+                    <!-- Button triggers Chat View -->
+                    <a href="#" onclick="switchView('chat')" class="btn btn-custom">Find a Helpline</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ======================= VIEW 2: CHAT (SUPPORT) ======================= -->
+    <div id="view-chat" class="view-section chat-body">
+        <!-- Background Blobs -->
+        <div class="chat-blobs blob-1"></div>
+        <div class="chat-blobs blob-2"></div>
+
+        <!-- Spacer for fixed navbar -->
+        <div style="height: 80px;"></div>
+
+        <div class="main-container d-flex flex-column justify-content-center px-3">
+            <div class="contact-card">
+                
+                <!-- Header -->
+                <div class="contact-header">
+                    <h4 class="mb-0">Support Helpline</h4>
+                    <small>Connecting with 9629340719</small>
+                </div>
+
+                <!-- Direct Actions -->
+                <div class="p-3 border-bottom text-center" style="background: rgba(255,255,255,0.5);">
+                    <p class="small text-muted mb-2">Need immediate voice support?</p>
+                    <div class="action-buttons">
+                        <!-- Call Button -->
+                        <a href="tel:9629340719" class="btn-call">
+                            <i class="bi bi-telephone-fill"></i> Call Now
+                        </a>
+                        <!-- WhatsApp Button -->
+                        <a href="https://wa.me/9629340719" target="_blank" class="btn-whatsapp">
+                            <i class="bi bi-whatsapp"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Chat Window -->
+                <div class="chat-window" id="chatWindow">
+                    <div class="message received">Hi there. I am here to listen. How are you feeling right now?</div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="input-area">
+                    <input type="text" id="messageInput" class="chat-input" placeholder="Type a message here..." onkeypress="handleEnter(event)">
+                    <button class="btn-send" onclick="sendMessage()">
+                        <i class="bi bi-send-fill"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer (Only visible in Home view for clean UI) -->
+    <footer id="main-footer">
+        <div class="container">
+            <p class="mb-2">Made with care for a friend.</p>
+            <p class="mb-0 small text-white-50">&copy; 2023 Quiet Space Project. If you are in immediate danger, please call emergency services.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom Scripts -->
+    <script>
+        // --- 1. View Switcher Logic (SPA) ---
+        function switchView(viewName) {
+            // Hide all views
+            document.getElementById('view-home').classList.remove('active');
+            document.getElementById('view-chat').classList.remove('active');
+            document.getElementById('main-footer').style.display = 'none'; // Hide footer in chat mode
+
+            // Reset Nav Active Classes
+            document.getElementById('nav-home').classList.remove('active');
+            document.getElementById('nav-chat').classList.remove('active');
+
+            if (viewName === 'home') {
+                document.getElementById('view-home').classList.add('active');
+                document.getElementById('nav-home').classList.add('active');
+                document.getElementById('main-footer').style.display = 'block';
+                window.scrollTo(0,0);
+            } else if (viewName === 'chat') {
+                document.getElementById('view-chat').classList.add('active');
+                document.getElementById('nav-chat').classList.add('active');
+                // Footer hidden in chat for clean UI
+            }
+        }
+
+        // --- 2. Scroll Animation (Index Only) ---
+        document.addEventListener("DOMContentLoaded", function() {
+            const reveals = document.querySelectorAll(".reveal");
+            const revealOnScroll = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            reveals.forEach(reveal => revealOnScroll.observe(reveal));
+            
+            // Initialize view
+            switchView('home');
+        });
+
+        // --- 3. Chat Logic ---
+        const chatWindow = document.getElementById('chatWindow');
+        const messageInput = document.getElementById('messageInput');
+
+        function handleEnter(e) {
+            if (e.key === 'Enter') sendMessage();
+        }
+
+        function sendMessage() {
+            const text = messageInput.value.trim();
+            if (text === "") return;
+
+            // 1. User Message
+            appendMessage(text, 'sent');
+            messageInput.value = '';
+            scrollToBottom();
+
+            // 2. Simulated Auto-Reply
+            setTimeout(() => {
+                appendMessage("I hear you. If you need immediate help, please use the call button above.", 'received');
+                scrollToBottom();
+            }, 1500);
+        }
+
+        function appendMessage(text, type) {
+            const msgDiv = document.createElement('div');
+            msgDiv.classList.add('message', type);
+            msgDiv.textContent = text;
+            chatWindow.appendChild(msgDiv);
+        }
+
+        function scrollToBottom() {
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+    </script>
+</body>
+</html>

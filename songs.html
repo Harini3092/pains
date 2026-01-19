@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50 உந்துதல் பாடல்கள் | Songs</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Hind+Madurai:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Reusing Core Styles */
+        :root {
+            --primary-color: #8DA399; 
+            --secondary-color: #F5F1E8;
+            --accent-color: #D4A5A5;
+            --text-dark: #4A4A4A;
+            --text-light: #7A7A7A;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-dark);
+            padding-top: 80px;
+        }
+
+        .tamil-text {
+            font-family: 'Hind Madurai', sans-serif;
+        }
+
+        .navbar {
+            background-color: rgba(245, 241, 232, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .song-card {
+            background: var(--white);
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+            overflow: hidden;
+        }
+        .song-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .song-icon {
+            background-color: #f1f3f4;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .footer {
+            background-color: #4A4A4A;
+            color: #fff;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-flower1 me-2"></i>Quiet Space</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="quotes.html">Quotes</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="songs.html">Songs</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="text-center py-5">
+        <div class="container">
+            <h1 class="display-5 fw-bold tamil-text">உன்னை ஆறுதலாக்கும் பாடல்கள்</h1>
+            <p class="lead text-muted">50 songs to soothe your soul and lift your spirits.</p>
+        </div>
+    </header>
+
+    <!-- Content List -->
+    <div class="container pb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="row g-3" id="songs-container">
+                    <!-- Javascript will inject 50 songs here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="mb-0 tamil-text">இசையின் மூலம் உன் மனதை ஆறுதலாக்கிக் கொள்ளுங்கள்.</p>
+            <small class="text-white-50">&copy; 2023 Quiet Space Project</small>
+        </div>
+    </footer>
+
+    <!-- JS Logic -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Array of 50 Tamil Songs (Mix of Melodies & Motivational)
+        // Links are set to YouTube Search queries to ensure they work.
+        const songs = [
+            { title: "Vaseegara", movie: "Minnale", type: "Melody" },
+            { title: "Kannalane", movie: "Bombay", type: "Melody" },
+            { title: "Munbe Vaa", movie: "Sillunu Oru Kaadhal", type: "Romantic" },
+            { title: "Ennodu Nee Irundhaal", movie: "I", type: "Motivational" },
+            { title: "Nenjukkul Peidhidum", movie: "Varanam Aayiram", type: "Motivational" },
+            { title: "Snehithane", movie: "Alaipayuthey", type: "Melody" },
+            { title: "Kangal Irandal", movie: "Subramaniapuram", type: "Melody" },
+            { title: "Uyire", movie: "Bombay", type: "Emotional" },
+            { title: "Kadhal Rojave", movie: "Roja", type: "Classic" },
+            { title: "Putham Pudhu Kaalai", movie: "Alaipayuthey", type: "Hopeful" },
+            { title: "Kannathil Muthamittal", movie: "Kannathil Muthamittal", type: "Emotional" },
+            { title: "Oru Deivam Thantha Poovae", movie: "Kannathil Muthamittal", type: "Comfort" },
+            { title: "Anjali Anjali", movie: "Anjali", type: "Nostalgic" },
+            { title: "Thamarai", movie: "Kadhal Kottai", type: "Melody" },
+            { title: "Venmathiye", movie: "Minnale", type: "Melody" },
+            { title: "Ooru Vittu Ooru Vanthu", movie: "Karagattakaran", type: "Folk" },
+            { title: "Vaanam Ellai", movie: "Kadhalan", type: "Motivational" },
+            { title: "Mustafa Mustafa", movie: "Kadhal Desam", type: "Friendship" },
+            { title: "Hey Shona", movie: "Ta Ra Rum Pum", type: "Hindi/Tamil Feel" },
+            { title: "Idhu Kadhala", movie: "Kadhal Desam", type: "Love" },
+            { title: "Chinna Chinna Aasai", movie: "Roja", type: "Hope" },
+            { title: "Tamizha Tamizha", movie: "Muthu", type: "Pride" },
+            { title: "Muthu Muthu Mazhai", movie: "Duet", type: "Rain/Melody" },
+            { title: "Engeye Poadhu", movie: "Kannan Varuvaan", type: "Philosophical" },
+            { title: "June Ponal July Kaatru", movie: "Unnale Unnale", type: "Melody" },
+            { title: "Nee Partha", movie: "3", type: "Emotional" },
+            { title: "Why This Kolaveri Di", movie: "3", type: "Fun" },
+            { title: "Aathi", movie: "Mankatha", type: "Mass" },
+            { title: "Beep Beep", movie: "Kadhalil Sodhappuvadhu Yeppadi", type: "Feel Good" },
+            { title: "Amma Amma", movie: "Velu Illa Pattathari", type: "Mother" },
+            { title: "Mun Andhi", movie: "7G Rainbow Colony", type: "Night" },
+            { title: "Unakenna Venum Sollu", movie: "Yennai Arindhaal", type: "Love" },
+            { title: "Neruppu Da", movie: "Kabali", type: "Power" },
+            { title: "Thalli Pogathey", movie: "Achcham Yenbadhu Madamaiyada", type: "Feelings" },
+            { title: "Maruvarthai", movie: "Enai Noki Paayum Thota", type: "Love" },
+            { title: "Kaadhal Cricket", movie: "Lesa Lesa", type: "Feel Good" },
+            { title: "Suttum Vizhi", movie: "Ghajini", type: "Love" },
+            { title: "Kadhal Anukkal", movie: "Enthiran", type: "Melody" },
+            { title: "Hosanna", movie: "Vinnaithaandi Varuvaaya", type: "Peace" },
+            { title: "Aaromale", movie: "Vinnaithaandi Varuvaaya", type: "Soothing" },
+            { title: "Manmadha Raasa", movie: "Thiruda Thirudi", type: "Folk/Fun" },
+            { title: "Omana Penne", movie: "Vinnaithaandi Varuvaaya", type: "Melody" },
+            { title: "Adiye Kolluthe", movie: "Vinnaithaandi Varuvaaya", type: "Pain" },
+            { title: "Rasathi", movie: "Vaanathai Pola", type: "Melody" },
+            { title: "Kuru Kuru", movie: "7G Rainbow Colony", type: "Melody" },
+            { title: "Neram", movie: "Pudhupettai", type: "Philosophical" },
+            { title: "Sarakattu Parakuthu", movie: "Muthu", type: "Folk" },
+            { title: "Usure Pogudhu", movie: "Raavanan", type: "Tension Release" },
+            { title: "Thanimaiye", movie: "Kadavul Irukaan Kumaru", type: "Solitude" },
+            { title: "Veyilodu Vilayaadi", movie: "Veyil", type: "Nostalgia" }
+        ];
+
+        const container = document.getElementById('songs-container');
+
+        songs.forEach((song, index) => {
+            const col = document.createElement('div');
+            col.className = 'col-md-6 col-lg-6'; // List view style
+            
+            // Creating a YouTube Search Link
+            const query = `${song.title} ${song.movie} song`;
+            const youtubeUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
+
+            col.innerHTML = `
+                <div class="song-card d-flex align-items-center p-3">
+                    <div class="song-icon me-3">
+                        <i class="bi bi-play-fill"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h5 class="mb-0 tamil-text fw-bold">${song.title}</h5>
+                        <small class="text-muted d-block">Movie: ${song.movie}</small>
+                    </div>
+                    <a href="${youtubeUrl}" target="_blank" class="btn btn-sm btn-outline-secondary rounded-pill">
+                        Listen <i class="bi bi-headphones"></i>
+                    </a>
+                </div>
+            `;
+            
+            container.appendChild(col);
+        });
+    </script>
+</body>
+</html>
